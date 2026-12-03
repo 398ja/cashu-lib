@@ -9,6 +9,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.31.3] - 2026-12-03
+
+### Performance
+
+- `KeysUtils.generatePrivateKey` draws a scalar in [1, n-1] from one shared `SecureRandom` by
+  rejection sampling. It built a new `BouncyCastleProvider` and a strong (possibly blocking)
+  `SecureRandom` on every call, once per voucher output; under a 300-customer staging burst the
+  gateway's voucher output construction dropped from 490 ms to 4 ms at the median (#310).
+
 ## [0.31.2] - 2026-11-28
 
 ### Performance

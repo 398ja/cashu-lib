@@ -3,7 +3,7 @@
     <parent>
         <groupId>xyz.tcheeric</groupId>
         <artifactId>cashu-lib</artifactId>
-        <version>0.31.2</version>
+        <version>0.31.3</version>
     </parent>
 
     <artifactId>cashu-lib-crypto</artifactId>
