@@ -1,13 +1,14 @@
 name: Publish
 
 on:
-  release:
-    types: [published]
+  push:
+    tags:
+      - 'v*'
   workflow_dispatch:
 
 jobs:
   deploy:
-    if: ${{ github.event_name == 'release' && github.event.action == 'published' || github.event_name == 'workflow_dispatch' }}
+    if: github.ref_type == 'tag'  # imani-deploy#831: publish only from a tag, never a branch
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -57,6 +58,10 @@ jobs:
           MAVEN_USERNAME: ${{ secrets.MAVEN_USERNAME }}
           MAVEN_PASSWORD: ${{ secrets.MAVEN_PASSWORD }}
           GPG_PASSPHRASE: ${{ secrets.GPG_PASSPHRASE }}
+      - name: Refuse if this version is already on the registry (imani-deploy#831)
+        # Anonymous HEAD on every deployable module's pom. Anything but 404 refuses (fails closed).
+        run: python3 .github/scripts/check-not-published.py
+
       - name: Publish artifacts
         run: ./mvnw -q deploy
         env:
